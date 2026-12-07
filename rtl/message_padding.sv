@@ -73,11 +73,11 @@ always @(*) begin
     if (count < num_blocks)
         next_blk[RATE-1:0] = data_blk;                         // full block
     else
-    // for sha
-        next_blk[RATE-1:0] =
-              (data_blk & ~({RATE{1'b1}} << msg_len))          // keep msg_len bits, zero the rest (kills x)
-            | ({{(RATE-3){1'b0}}, 3'b110} << msg_len)          // "0,1,1" suffix + first pad bit
-            | ({1'b1, {(RATE-1){1'b0}}});                      // final pad bit at RATE-1
+    // padding
+    next_blk[RATE-1:0] =
+        (data_blk & ~({RATE{1'b1}} << msg_len))       // keep msg_len bits
+        | ({{(RATE-8){1'b0}}, DSUFFIX} << msg_len)     // domain suffix (0x06)
+        | ({{(RATE-8){1'b0}}, PAD_LAST} << (RATE-8));  // final pad bit (0x80)
 end
 
     // =====================================================
