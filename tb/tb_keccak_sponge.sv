@@ -66,6 +66,10 @@ module tb_keccakq;
             end
         end
 
+        // MSB-scan cannot see trailing 0 bits (e.g. 30-bit msg 0x197B5853 has bit29=0):
+        // override with +MSG_BITS=<n>
+        if ($value$plusargs("MSG_BITS=%d", msg_bits))
+            $display("message length overridden by +MSG_BITS");
         $display("message length = %0d bit", msg_bits);
 
         #10;
