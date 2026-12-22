@@ -13,7 +13,7 @@ module keccak_absorb#(
     input [LEN_W-1:0] msg_bits,
     input             start,
     output            done,
-    output [255:0]    hashvalue 
+    output [STATE_W-1:0]    keccak_out 
 );
 parameter IDLE         = 2'b00,
           PADDING      = 2'b01,
@@ -106,5 +106,5 @@ always @(*) begin
 end
 
 assign done      = last_blk && keccak_round_done && !start_keccak_round;
-assign hashvalue = done ? keccak_round_out[255:0] : 256'd0;
+assign keccak_out = done ? keccak_round_out[STATE_W-1:0] : {STATE_W{1'b0}};
 endmodule
