@@ -17,7 +17,7 @@ module tb_keccak_absorb;
     reg                start;
     reg  [12:0]        msg_bits;     // Widened to hold up to 4096 bits (MAX_WORDS * LANE_W)
     wire               done;
-    wire   [255:0]     hashvalue;
+    wire   [STATE_W-1:0]     keccak_out;
 
     integer            i, b;
     reg                found;
@@ -33,7 +33,7 @@ module tb_keccak_absorb;
         .msg_bits    (msg_bits),    // Pass bit count directly (removed *8)
         .start        (start),
         .done         (done),
-        .hashvalue    (hashvalue)
+        .keccak_out    (keccak_out)
     );
 
     always #5 clk = ~clk;
@@ -85,7 +85,7 @@ module tb_keccak_absorb;
         wait (done);
         $display("hello");
         @(posedge clk);
-        $display("[%0t] HASH = %h", $time, hashvalue);
+        $display("[%0t] keccak_out = %h", $time, keccak_out);
         #20;
         
         $finish;
